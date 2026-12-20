@@ -3,20 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BALESZKO 1V1 &amp; USE CODE BALESZKO - OBS Overlay</title>
+  <title>!1V1 &amp; USE CODE BALESZKO - OBS Overlay</title>
 
-  <!-- Google Fonts: Montserrat for bold, punchy gaming overlay typography -->
+  <!-- Google Fonts: Montserrat & Inter for crisp overlay typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Montserrat:wght@700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap"
     rel="stylesheet"
   />
 
   <style>
-    /* ============================================================
-       BASE & OBS TRANSPARENT BACKGROUND
-       ============================================================ */
+    /* Reset and transparent OBS canvas */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -27,7 +25,7 @@
     body {
       width: 100%;
       height: 100%;
-      background: transparent;
+      background: rgba(0, 0, 0, 0);
       overflow: hidden;
       font-family: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -36,100 +34,84 @@
       justify-content: center;
     }
 
-    /* Optional dark preview background when toggled on in browser */
-    body.preview-dark {
-      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-    }
-
-    body.preview-checker {
-      background-color: #111827;
-      background-image:
-        linear-gradient(45deg, #1f2937 25%, transparent 25%),
-        linear-gradient(-45deg, #1f2937 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1f2937 75%),
-        linear-gradient(-45deg, transparent 75%, #1f2937 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-    }
-
-    /* ============================================================
-       OVERLAY STAGE & PILL BADGE CONTAINER
-       ============================================================ */
+    /* Fixed 420x110px pill container */
     .overlay-wrapper {
       position: relative;
-      width: 390px;
-      height: 98px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 420px;
+      height: 110px;
     }
 
-    /* Shared translucent dark glass pill styling */
+    /* Shared translucent dark slate pill matching the reference images */
     .pill-badge {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 10px 22px 10px 10px;
-      border-radius: 22px;
-      background: linear-gradient(
-        135deg,
-        rgba(30, 41, 59, 0.86) 0%,
-        rgba(15, 23, 42, 0.9) 100%
-      );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
-      /* Smooth slide + fade transition */
+      border-radius: 26px;
+      background: rgba(34, 46, 59, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
-      filter: blur(4px);
+      transform: translateY(10px) scale(0.985);
       pointer-events: none;
-      transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform, filter;
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pill-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.08) 50%,
+        transparent 75%
+      );
+      transform: translateX(-140%);
+      pointer-events: none;
     }
 
     .pill-badge.active {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
-      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .pill-badge.active::after {
+      animation: subtleSweep 4.8s ease-in-out infinite;
     }
 
     .pill-badge.exit {
       opacity: 0;
-      transform: translateY(-14px) scale(0.96);
-      filter: blur(4px);
+      transform: translateY(-10px) scale(0.985);
+      z-index: 1;
     }
 
-    /* ============================================================
-       BADGE 1: BALESZKOO
-       ============================================================ */
-    .badge-baleszkoo {
-      padding: 8px 24px 8px 8px;
+    /* State 1: Thumbnail + !1V1 aligned to match State 2's rhythm */
+    .badge-1v1 {
+      padding: 8px 18px 8px 10px;
+      gap: 16px;
+      justify-content: flex-start;
     }
 
     .thumb-box {
-      position: relative;
-      width: 118px;
-      height: 82px;
-      border-radius: 15px;
+      width: 176px;
+      height: 94px;
+      border-radius: 18px;
       overflow: hidden;
       flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb 0%, #ef4444 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .thumb-box img {
+    .thumb-box img,
+    .thumb-box svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -137,350 +119,260 @@
       display: block;
     }
 
-    /* Small "1V1" corner tag inside thumbnail */
-    .thumb-tag {
-      position: absolute;
-      bottom: 4px;
-      right: 5px;
-      background: #facc15;
-      color: #09090b;
-      font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      padding: 3px 6px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      border: 1px solid #000;
-    }
-
-    .baleszkoo-text-wrap {
+    .command-stack {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       justify-content: center;
-      flex: 1;
+      line-height: 1;
       min-width: 0;
     }
 
-    .baleszkoo-title {
+    .command-text {
       color: #ffffff;
-      font-size: 29px;
+      font-size: 52px;
       font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1.05;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1;
       white-space: nowrap;
-      text-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.7),
-        0 0 18px rgba(56, 189, 248, 0.35);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
-    /* ============================================================
-       BADGE 2: USE CODE FAKI #ad
-       ============================================================ */
+    /* State 2: Magnifying glass + USE CODE BALESZKO + #ad */
     .badge-code {
-      padding: 10px 26px 10px 22px;
+      padding: 12px 24px;
+      gap: 18px;
       justify-content: flex-start;
-      gap: 20px;
     }
 
-    .search-icon-wrap {
-      width: 64px;
-      height: 64px;
+    .search-icon {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.65));
     }
 
-    .search-icon-wrap svg {
-      width: 60px;
-      height: 60px;
+    .search-icon svg {
+      width: 64px;
+      height: 64px;
       display: block;
     }
 
-    .code-text-wrap {
+    .code-stack {
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: flex-start;
+      justify-content: center;
       line-height: 1;
-      flex: 1;
+      min-width: 0;
     }
 
     .use-code-label {
       color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 3px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .code-value {
-      font-size: 46px;
+      font-size: 40px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
-      line-height: 0.96;
-      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 48%, #0284c7 100%);
+      line-height: 1;
+      white-space: nowrap;
+      color: #2b9ce8;
+      background: linear-gradient(180deg, #5cc2ff 0%, #1d87d4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(2, 132, 199, 0.5));
-    }
-
-    /* Scale down slightly for longer creator codes like BALESZKO so it stays inside the pill */
-    .code-value.is-long {
-      font-size: 32px;
-      letter-spacing: 0.02em;
-      line-height: 1.05;
-      white-space: nowrap;
     }
 
     .ad-tag {
       position: absolute;
       right: 16px;
       bottom: 10px;
-      color: rgba(226, 232, 240, 0.85);
+      color: rgba(255, 255, 255, 0.78);
       font-family: "Inter", sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    /* ============================================================
-       OPTIONAL PREVIEW CONTROL BAR (Hidden by default with ?obs=1
-       and only visible on hover or with ?preview=1)
-       ============================================================ */
-    .preview-controls {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 50;
-      font-family: "Inter", sans-serif;
-    }
-
-    /* Show controls when hovering the page or when ?preview=1 is used */
-    body:hover .preview-controls,
-    body.show-controls .preview-controls {
-      opacity: 1;
-    }
-
-    /* Completely hide controls in strict OBS mode (?obs=1) */
-    body.obs-mode .preview-controls {
-      display: none !important;
-    }
-
-    .ctrl-btn {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(30, 41, 59, 0.9);
-      color: #e2e8f0;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      line-height: 1;
     }
 
-    .ctrl-btn:hover {
-      background: #0284c7;
-      color: #ffffff;
+    /* Subtle idle motion */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
     }
 
-    .ctrl-btn.active {
-      background: #38bdf8;
-      color: #0f172a;
-      border-color: #38bdf8;
+    @keyframes subtleSweep {
+      0%, 62% {
+        transform: translateX(-140%);
+      }
+      100% {
+        transform: translateX(140%);
+      }
+    }
+
+    .pill-badge.active .thumb-box img {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .pill-badge.active .search-icon {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .pill-badge,
+      .pill-badge.active,
+      .pill-badge.exit,
+      .pill-badge::after,
+      .pill-badge.active::after,
+      .pill-badge.active .thumb-box img,
+      .pill-badge.active .search-icon {
+        animation: none !important;
+        transition: opacity 0.2s linear !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <script>
+    // Define fallback helper before <img> so inline onerror always finds it
+    const OVERLAY_CONFIG = {
+      imageUrl: "baleszko.png",
+      codeText: "BALESZKO",
+      commandText: "!1V1",
+      intervalMs: 5000,
+    };
 
-  <!-- Optional Preview Controls (Invisible in OBS unless hovered; add ?obs=1 to URL to fully disable) -->
-  <div class="preview-controls" id="previewControls">
-    <button class="ctrl-btn" id="btnSwitch" title="Váltás a két badge között">Switch Badge</button>
-    <button class="ctrl-btn" id="btnBg" title="Háttér váltása teszteléshez">BG: Transparent</button>
-  </div>
+    function createFallbackSvg() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 136 90");
+      svg.setAttribute("aria-hidden", "true");
 
-  <!-- Main Overlay Container -->
+      const rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("width", "136");
+      rect.setAttribute("height", "90");
+      rect.setAttribute("fill", "#1f2937");
+      svg.appendChild(rect);
+
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", "68");
+      text.setAttribute("y", "53");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("fill", "#ffffff");
+      text.setAttribute("font-family", "Montserrat, sans-serif");
+      text.setAttribute("font-weight", "900");
+      text.setAttribute("font-size", "28");
+      text.textContent = "1V1";
+      svg.appendChild(text);
+
+      return svg;
+    }
+  </script>
+
   <main class="overlay-wrapper" aria-live="polite">
-
-    <!-- BADGE 1: BALESZKO -->
-    <section class="pill-badge badge-baleszkoo active" id="badge1">
+    <!-- State 1: !1V1 -->
+    <section class="pill-badge badge-1v1 active" id="badge1">
       <div class="thumb-box">
         <img
-          id="baleszkooImg"
+          id="thumbnailImg"
           src="baleszko.png"
           alt="BALESZKO 1V1"
-          onerror="this.onerror=null; this.src='https://placehold.co/240x160/0f172a/38bdf8?text=BALESZKO';"
+          onerror="this.onerror=null; this.replaceWith(createFallbackSvg());"
         />
-        <span class="thumb-tag" id="thumbTag">1V1</span>
       </div>
-      <div class="baleszkoo-text-wrap">
-        <div class="baleszkoo-title" id="baleszkooTitle">BALESZKO</div>
+      <div class="command-stack">
+        <span class="command-text" id="commandText">!1V1</span>
       </div>
     </section>
 
-    <!-- BADGE 2: USE CODE BALESZKO #ad -->
+    <!-- State 2: USE CODE -->
     <section class="pill-badge badge-code" id="badge2">
-      <div class="search-icon-wrap" aria-hidden="true">
-        <!-- Crisp SVG Magnifying Glass with Cyan Glow -->
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="glassGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" />
-              <stop offset="55%" stop-color="#7DD3FC" />
-              <stop offset="100%" stop-color="#0EA5E9" />
+            <linearGradient id="lensStroke" x1="10" y1="8" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#9ad8ff" />
+              <stop offset="100%" stop-color="#2296e6" />
             </linearGradient>
           </defs>
-          <!-- Outer lens ring -->
-          <circle cx="27" cy="27" r="17" stroke="url(#glassGrad)" stroke-width="6.5" />
-          <!-- Subtle shine dot inside lens -->
-          <circle cx="21" cy="20" r="3" fill="#FFFFFF" opacity="0.92" />
-          <!-- Handle -->
+          <circle cx="30" cy="30" r="19" stroke="url(#lensStroke)" stroke-width="8" />
+          <circle cx="22" cy="22" r="4" fill="#ffffff" />
           <line
-            x1="40"
-            y1="40"
-            x2="55"
-            y2="55"
-            stroke="url(#glassGrad)"
-            stroke-width="7.5"
+            x1="44"
+            y1="44"
+            x2="62"
+            y2="62"
+            stroke="url(#lensStroke)"
+            stroke-width="9"
             stroke-linecap="round"
           />
         </svg>
       </div>
 
-      <div class="code-text-wrap">
-        <span class="use-code-label" id="useCodeLabel">USE CODE</span>
-        <span class="code-value is-long" id="codeValue">BALESZKO</span>
+      <div class="code-stack">
+        <span class="use-code-label">USE CODE</span>
+        <span class="code-value" id="codeText">BALESZKO</span>
       </div>
 
-      <span class="ad-tag" id="adTag">#ad</span>
+      <span class="ad-tag">#ad</span>
     </section>
-
   </main>
 
   <script>
-    /**
-     * ============================================================
-     *  KÖNNYEN SZERKESZTHETŐ BEÁLLÍTÁSOK / EASY CONFIGURATION
-     * ============================================================
-     */
-    const CONFIG = {
-      // Időzítés ezredmásodpercben (5000 = 5 másodperc)
-      intervalMs: 5000,
+    (function initOverlay() {
+      try {
+        const imgEl = document.getElementById("thumbnailImg");
+        const cmdEl = document.getElementById("commandText");
+        const codeEl = document.getElementById("codeText");
 
-      // 1. Badge: BALESZKO
-      badge1: {
-        // Cseréld le a saját képed fájlnevére (ha ugyanabban a mappában van) vagy URL-re:
-        imageUrl: "baleszko.png",
-        thumbnailTag: "1V1",
-        title: "BALESZKO",
-      },
+        imgEl.src = OVERLAY_CONFIG.imageUrl;
+        cmdEl.textContent = OVERLAY_CONFIG.commandText;
+        codeEl.textContent = OVERLAY_CONFIG.codeText;
 
-      // 2. Badge: USE CODE BALESZKO
-      badge2: {
-        smallText: "USE CODE",
-        codeText: "BALESZKO",
-        adText: "#ad",
-      },
-    };
+        const badges = [
+          document.getElementById("badge1"),
+          document.getElementById("badge2"),
+        ];
+        let activeIndex = 0;
 
-    // Apply configuration to DOM
-    document.getElementById("baleszkooImg").src = CONFIG.badge1.imageUrl;
-    document.getElementById("thumbTag").textContent = CONFIG.badge1.thumbnailTag;
-    document.getElementById("baleszkooTitle").textContent = CONFIG.badge1.title;
+        setInterval(() => {
+          const current = badges[activeIndex];
+          const nextIndex = (activeIndex + 1) % badges.length;
+          const next = badges[nextIndex];
 
-    const codeEl = document.getElementById("codeValue");
-    document.getElementById("useCodeLabel").textContent = CONFIG.badge2.smallText;
-    codeEl.textContent = CONFIG.badge2.codeText;
-    codeEl.classList.toggle("is-long", CONFIG.badge2.codeText.trim().length >= 7);
-    document.getElementById("adTag").textContent = CONFIG.badge2.adText;
+          current.classList.remove("active");
+          current.classList.add("exit");
 
-    // URL query parameter handling (?obs=1 hides controls, ?preview=1 shows controls & dark bg)
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("obs") === "1") {
-      document.body.classList.add("obs-mode");
-    }
-    if (params.get("preview") === "1") {
-      document.body.classList.add("show-controls", "preview-dark");
-    }
+          next.classList.remove("exit");
+          void next.offsetWidth;
+          next.classList.add("active");
 
-    // Badge cycling logic
-    const badges = [
-      document.getElementById("badge1"),
-      document.getElementById("badge2"),
-    ];
-    let currentIndex = 0;
-    let timer = null;
+          window.setTimeout(() => {
+            current.classList.remove("exit");
+          }, 520);
 
-    function switchBadge() {
-      const current = badges[currentIndex];
-      const nextIndex = (currentIndex + 1) % badges.length;
-      const next = badges[nextIndex];
-
-      // Animate current out upward
-      current.classList.remove("active");
-      current.classList.add("exit");
-
-      // Prepare next below and animate in
-      next.classList.remove("exit");
-      // Force reflow for crisp transition reset
-      void next.offsetWidth;
-      next.classList.add("active");
-
-      // Clean up exit class after animation finishes
-      setTimeout(() => {
-        current.classList.remove("exit");
-      }, 700);
-
-      currentIndex = nextIndex;
-    }
-
-    function startCycle() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(switchBadge, CONFIG.intervalMs);
-    }
-
-    // Start automatic cycling
-    startCycle();
-
-    // Preview control buttons
-    document.getElementById("btnSwitch").addEventListener("click", () => {
-      switchBadge();
-      startCycle(); // Reset timer after manual switch
-    });
-
-    const bgModes = ["transparent", "preview-dark", "preview-checker"];
-    const bgLabels = ["BG: Transparent", "BG: Dark", "BG: Checker"];
-    let bgIndex = params.get("preview") === "1" ? 1 : 0;
-
-    const btnBg = document.getElementById("btnBg");
-    btnBg.textContent = bgLabels[bgIndex];
-
-    btnBg.addEventListener("click", () => {
-      document.body.classList.remove("preview-dark", "preview-checker");
-      bgIndex = (bgIndex + 1) % bgModes.length;
-      if (bgModes[bgIndex] !== "transparent") {
-        document.body.classList.add(bgModes[bgIndex]);
+          activeIndex = nextIndex;
+        }, OVERLAY_CONFIG.intervalMs);
+      } catch (err) {
+        console.error("Overlay initialization error:", err);
       }
-      btnBg.textContent = bgLabels[bgIndex];
-    });
+    })();
   </script>
 </body>
 </html>
