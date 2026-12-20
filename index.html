@@ -1,378 +1,913 @@
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>!1V1 &amp; USE CODE BALESZKO - OBS Overlay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALESZKOO — Luxury Christmas</title>
 
-  <!-- Google Fonts: Montserrat & Inter for crisp overlay typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap"
-    rel="stylesheet"
-  />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <style>
-    /* Reset and transparent OBS canvas */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+    --wine: #6e1728;
+    --red: #bd283d;
+    --red-light: #ee5868;
+    --gold: #d7ad68;
+    --gold-light: #ffe5ad;
+    --green: #245c43;
+    --glass: rgba(17, 19, 20, .94);
+    --white: #fffaf1;
+}
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0);
-      overflow: hidden;
-      font-family: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    /* Fixed 420x110px pill container */
-    .overlay-wrapper {
-      position: relative;
-      width: 420px;
-      height: 110px;
-    }
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Inter, sans-serif;
+}
 
-    /* Shared translucent dark slate pill matching the reference images */
-    .pill-badge {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      border-radius: 26px;
-      background: rgba(34, 46, 59, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(10px) scale(0.985);
-      pointer-events: none;
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+.overlay-wrapper {
+    width: 440px;
+    height: 120px;
+    position: relative;
+    isolation: isolate;
+}
 
-    .pill-badge::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
+/* =====================================
+   MAIN LUXURY GLASS PANEL
+===================================== */
+
+.badge {
+    position: absolute;
+    inset: 5px 3px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 17px;
+
+    border-radius: 21px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(132, 35, 53, .25),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(34, 27, 28, .97),
+            rgba(15, 19, 19, .96)
+        );
+
+    border: 1px solid rgba(215, 173, 104, .5);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.32),
+        inset 0 1px 0 rgba(255,255,255,.12),
+        inset 0 -12px 25px rgba(0,0,0,.18),
+        0 0 22px rgba(189,40,61,.10);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(.97);
+
+    pointer-events: none;
+
+    transition:
+        opacity .65s cubic-bezier(.22,1,.36,1),
+        transform .75s cubic-bezier(.22,1,.36,1),
+        visibility .65s;
+}
+
+.badge.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    z-index: 3;
+}
+
+.badge.exit {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-9px) scale(.98);
+    z-index: 2;
+}
+
+/* DOUBLE GOLD BORDER */
+
+.badge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+
+    background: linear-gradient(
+        115deg,
+        #a56d38,
+        #fff0c4,
+        #8b2638,
+        #d7ad68,
+        #285b42,
+        #fff0c4
+    );
+
+    background-size: 300% 300%;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: borderShimmer 9s linear infinite;
+
+    pointer-events: none;
+    z-index: 15;
+}
+
+.badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -90%;
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(
         110deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.08) 50%,
-        transparent 75%
-      );
-      transform: translateX(-140%);
-      pointer-events: none;
-    }
+        transparent,
+        rgba(255,255,255,.035),
+        rgba(255,225,172,.11),
+        transparent
+    );
 
-    .pill-badge.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      z-index: 2;
-    }
+    pointer-events: none;
+    z-index: 12;
+}
 
-    .pill-badge.active::after {
-      animation: subtleSweep 4.8s ease-in-out infinite;
-    }
+.badge.active::after {
+    animation: surfaceShine 6s ease-in-out infinite;
+}
 
-    .pill-badge.exit {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.985);
-      z-index: 1;
-    }
+@keyframes borderShimmer {
+    to { background-position: 300% 300%; }
+}
 
-    /* State 1: Thumbnail + !1V1 aligned to match State 2's rhythm */
-    .badge-1v1 {
-      padding: 8px 18px 8px 10px;
-      gap: 16px;
-      justify-content: flex-start;
-    }
+@keyframes surfaceShine {
+    0%, 65% { left: -90%; }
+    100% { left: 150%; }
+}
 
-    .thumb-box {
-      width: 176px;
-      height: 94px;
-      border-radius: 18px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+/* =====================================
+   CHRISTMAS GARLAND
+===================================== */
 
-    .thumb-box img,
-    .thumb-box svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
+.garland {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    right: 15px;
+    height: 23px;
+    z-index: 8;
+    pointer-events: none;
+}
 
-    .command-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      line-height: 1;
-      min-width: 0;
-    }
+.garland svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
 
-    .command-text {
-      color: #ffffff;
-      font-size: 52px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      white-space: nowrap;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
+.garland-path {
+    fill: none;
+    stroke: #315a3e;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
 
-    /* State 2: Magnifying glass + USE CODE BALESZKO + #ad */
-    .badge-code {
-      padding: 12px 24px;
-      gap: 18px;
-      justify-content: flex-start;
-    }
+.garland-highlight {
+    fill: none;
+    stroke: #71946a;
+    stroke-width: .8;
+    opacity: .8;
+}
 
-    .search-icon {
-      width: 66px;
-      height: 66px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+/* =====================================
+   LIGHTS
+===================================== */
 
-    .search-icon svg {
-      width: 64px;
-      height: 64px;
-      display: block;
-    }
+.lights {
+    position: absolute;
+    top: 12px;
+    left: 24px;
+    right: 24px;
+    height: 12px;
 
-    .code-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      line-height: 1;
-      min-width: 0;
-    }
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
 
-    .use-code-label {
-      color: #ffffff;
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
+    z-index: 9;
+    pointer-events: none;
+}
 
-    .code-value {
-      font-size: 40px;
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      line-height: 1;
-      white-space: nowrap;
-      color: #2b9ce8;
-      background: linear-gradient(180deg, #5cc2ff 0%, #1d87d4 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+.bulb {
+    position: relative;
+    width: 6px;
+    height: 8px;
+    border-radius: 50% 50% 45% 45%;
 
-    .ad-tag {
-      position: absolute;
-      right: 16px;
-      bottom: 10px;
-      color: rgba(255, 255, 255, 0.78);
-      font-family: "Inter", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1;
-    }
+    background: var(--bulb);
 
-    /* Subtle idle motion */
-    @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-2px);
-      }
-    }
+    box-shadow:
+        0 0 5px var(--bulb),
+        0 0 11px var(--bulb),
+        0 0 17px var(--bulb);
 
-    @keyframes subtleSweep {
-      0%, 62% {
-        transform: translateX(-140%);
-      }
-      100% {
-        transform: translateX(140%);
-      }
-    }
+    animation: lightGlow 2.4s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
 
-    .pill-badge.active .thumb-box img {
-      animation: gentleFloat 4.5s ease-in-out infinite;
-    }
+.bulb::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 3px;
+    height: 3px;
+    background: #ad946b;
+    border-radius: 2px;
+}
 
-    .pill-badge.active .search-icon {
-      animation: gentleFloat 4.5s ease-in-out infinite;
+@keyframes lightGlow {
+    from {
+        opacity: .5;
+        filter: brightness(.8);
     }
+    to {
+        opacity: 1;
+        filter: brightness(1.35);
+    }
+}
 
-    /* Respect reduced motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      .pill-badge,
-      .pill-badge.active,
-      .pill-badge.exit,
-      .pill-badge::after,
-      .pill-badge.active::after,
-      .pill-badge.active .thumb-box img,
-      .pill-badge.active .search-icon {
+/* =====================================
+   ORNAMENTS
+===================================== */
+
+.ornament {
+    position: absolute;
+    top: 0;
+    width: 19px;
+    height: 39px;
+    z-index: 8;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: ornamentSwing 4s ease-in-out infinite;
+}
+
+.ornament-one {
+    right: 13px;
+    animation-delay: -1s;
+}
+
+.ornament-two {
+    right: 47px;
+    width: 15px;
+    height: 31px;
+    animation-delay: -2.5s;
+}
+
+@keyframes ornamentSwing {
+    0%,100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+}
+
+/* =====================================
+   PINE BRANCH DECORATION
+===================================== */
+
+.pine-decoration {
+    position: absolute;
+    bottom: -3px;
+    right: 0;
+    width: 110px;
+    height: 28px;
+    opacity: .55;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.pine-decoration svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* =====================================
+   SNOW
+===================================== */
+
+.snow-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.snowflake {
+    position: absolute;
+    top: -7px;
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    background: #fff;
+
+    box-shadow: 0 0 5px rgba(255,255,255,.5);
+
+    animation: snowfall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0,-8px,0);
+        opacity: 0;
+    }
+    15% { opacity: .8; }
+    85% { opacity: .65; }
+    100% {
+        transform: translate3d(18px,130px,0);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   SPARKLES
+===================================== */
+
+.sparkle {
+    position: absolute;
+    z-index: 7;
+    pointer-events: none;
+
+    color: var(--gold-light);
+    font-size: 11px;
+
+    animation: sparkle 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes sparkle {
+    0%,100% {
+        opacity: .15;
+        transform: scale(.65) rotate(0);
+    }
+    50% {
+        opacity: .95;
+        transform: scale(1.2) rotate(90deg);
+        text-shadow: 0 0 10px var(--gold);
+    }
+}
+
+/* =====================================
+   THUMBNAIL
+===================================== */
+
+.thumbnail {
+    position: relative;
+    width: 178px;
+    height: 94px;
+    flex-shrink: 0;
+    z-index: 10;
+
+    border-radius: 14px;
+    padding: 2px;
+
+    background: linear-gradient(
+        140deg,
+        #ffe8ad,
+        #8e2638,
+        #d7ad68,
+        #fff0c4
+    );
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,.35),
+        0 0 13px rgba(189,40,61,.15);
+}
+
+.thumbnail-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #241a1c;
+}
+
+.thumbnail-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.santa-hat {
+    position: absolute;
+    width: 53px;
+    height: 42px;
+    top: -17px;
+    left: -12px;
+    z-index: 12;
+    transform: rotate(-17deg);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.45));
+    pointer-events: none;
+}
+
+/* =====================================
+   TEXT
+===================================== */
+
+.command-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.command-text {
+    font-family: Montserrat, sans-serif;
+    font-size: 49px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+
+    color: var(--white);
+    white-space: nowrap;
+
+    text-shadow:
+        0 3px 12px rgba(0,0,0,.5),
+        0 0 15px rgba(189,40,61,.2);
+}
+
+/* =====================================
+   CODE BADGE
+===================================== */
+
+.search-icon {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.search-icon > svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    filter: drop-shadow(0 0 9px rgba(215,173,104,.2));
+}
+
+.code-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    z-index: 10;
+}
+
+.use-code {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3.2px;
+    color: var(--gold-light);
+}
+
+.code-value {
+    font-family: Montserrat, sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    color: var(--white);
+    white-space: nowrap;
+
+    text-shadow:
+        0 2px 9px rgba(0,0,0,.4),
+        0 0 12px rgba(215,173,104,.18);
+}
+
+.ad-tag {
+    position: absolute;
+    right: 15px;
+    bottom: 11px;
+
+    z-index: 10;
+
+    font: 800 10px Inter, sans-serif;
+    letter-spacing: 1px;
+
+    color: var(--gold-light);
+    background: rgba(215,173,104,.1);
+    border: 1px solid rgba(215,173,104,.38);
+
+    border-radius: 5px;
+    padding: 4px 7px;
+}
+
+@keyframes gentleFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
-        transition: opacity 0.2s linear !important;
-        transform: none !important;
-      }
+        transition: opacity .2s linear !important;
     }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <script>
-    // Define fallback helper before <img> so inline onerror always finds it
-    const OVERLAY_CONFIG = {
-      imageUrl: "baleszko.png",
-      codeText: "BALESZKO",
-      commandText: "!1V1",
-      intervalMs: 5000,
+
+<main class="overlay-wrapper">
+
+<!-- ==================================
+     BADGE 1 — 1V1
+================================== -->
+
+<section class="badge active" id="badge1">
+
+    <div class="garland">
+        <svg viewBox="0 0 400 23" preserveAspectRatio="none">
+            <path class="garland-path"
+                d="M0 2 Q50 27 100 8 T200 8 T300 8 T400 2"/>
+            <path class="garland-highlight"
+                d="M0 1 Q50 26 100 7 T200 7 T300 7 T400 1"/>
+        </svg>
+    </div>
+
+    <div class="lights" data-lights></div>
+    <div class="snow-layer" data-snow></div>
+
+    <div class="ornament ornament-one" data-ornament="red"></div>
+    <div class="ornament ornament-two" data-ornament="gold"></div>
+
+    <span class="sparkle" style="top:39%;right:5%;--delay:0s">✦</span>
+    <span class="sparkle" style="bottom:15%;left:45%;--delay:1s">✧</span>
+
+    <div class="thumbnail">
+
+        <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
+            <path d="M10 35C14 16 32 7 49 14C43 20 39 27 38 35H10Z" fill="#c5263e"/>
+            <path d="M46 13C52 12 57 16 58 21C53 20 49 18 46 13Z" fill="#921c30"/>
+            <rect x="7" y="32" width="38" height="10" rx="5" fill="#fff"/>
+            <circle cx="54" cy="21" r="6" fill="#fff"/>
+        </svg>
+
+        <div class="thumbnail-inner">
+            <img id="thumbnailImg" src="baleszko.png" alt="BALESZKOO">
+        </div>
+
+    </div>
+
+    <div class="command-stack">
+        <span class="command-text" id="commandText">!1V1</span>
+    </div>
+
+    <div class="pine-decoration">
+        <svg viewBox="0 0 110 28" fill="none">
+            <path d="M110 27 Q70 17 20 26" stroke="#286443" stroke-width="3"/>
+            <path d="M100 22L89 9L93 22L77 8L84 23L67 12L75 25L54 15L65 27"
+                stroke="#367b50" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 25L80 15M72 25L62 17M55 27L46 20"
+                stroke="#739b68" stroke-width="1.5"/>
+        </svg>
+    </div>
+
+</section>
+
+<!-- ==================================
+     BADGE 2 — USE CODE
+================================== -->
+
+<section class="badge" id="badge2">
+
+    <div class="garland">
+        <svg viewBox="0 0 400 23" preserveAspectRatio="none">
+            <path class="garland-path"
+                d="M0 2 Q50 27 100 8 T200 8 T300 8 T400 2"/>
+            <path class="garland-highlight"
+                d="M0 1 Q50 26 100 7 T200 7 T300 7 T400 1"/>
+        </svg>
+    </div>
+
+    <div class="lights" data-lights></div>
+    <div class="snow-layer" data-snow></div>
+
+    <div class="ornament ornament-one" data-ornament="red"></div>
+    <div class="ornament ornament-two" data-ornament="gold"></div>
+
+    <span class="sparkle" style="top:38%;right:6%;--delay:.5s">✦</span>
+    <span class="sparkle" style="bottom:15%;left:40%;--delay:1.5s">✧</span>
+
+    <div class="search-icon">
+
+        <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
+            <path d="M10 35C14 16 32 7 49 14C43 20 39 27 38 35H10Z" fill="#c5263e"/>
+            <rect x="7" y="32" width="38" height="10" rx="5" fill="#fff"/>
+            <circle cx="53" cy="20" r="6" fill="#fff"/>
+        </svg>
+
+        <svg viewBox="0 0 72 72" fill="none">
+            <defs>
+                <linearGradient id="goldLens" x1="10" y1="8" x2="62" y2="62">
+                    <stop stop-color="#fff5d5"/>
+                    <stop offset=".5" stop-color="#d7ad68"/>
+                    <stop offset="1" stop-color="#a56b36"/>
+                </linearGradient>
+            </defs>
+
+            <circle cx="30" cy="30" r="19"
+                stroke="url(#goldLens)" stroke-width="8"/>
+
+            <circle cx="22" cy="22" r="4" fill="#fff"/>
+
+            <line x1="44" y1="44" x2="62" y2="62"
+                stroke="url(#goldLens)"
+                stroke-width="9"
+                stroke-linecap="round"/>
+        </svg>
+
+    </div>
+
+    <div class="code-stack">
+        <span class="use-code">USE CODE</span>
+        <span class="code-value" id="codeText">BALESZKO</span>
+    </div>
+
+    <span class="ad-tag">#ad</span>
+
+    <div class="pine-decoration">
+        <svg viewBox="0 0 110 28" fill="none">
+            <path d="M110 27 Q70 17 20 26" stroke="#286443" stroke-width="3"/>
+            <path d="M100 22L89 9L93 22L77 8L84 23L67 12L75 25L54 15L65 27"
+                stroke="#367b50" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const CONFIG = {
+    image: "baleszko.png",
+    command: "!1V1",
+    code: "BALESZKO",
+    interval: 5000,
+    snowCount: 17,
+    lightsCount: 15
+};
+
+/* =====================================
+   CHRISTMAS ORNAMENTS
+===================================== */
+
+function createOrnament(color) {
+
+    const colors = {
+        red: {
+            main: "#a91f35",
+            light: "#ff7180",
+            shadow: "#651322"
+        },
+        gold: {
+            main: "#c59a4f",
+            light: "#fff0b7",
+            shadow: "#785322"
+        }
     };
 
-    function createFallbackSvg() {
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("viewBox", "0 0 136 90");
-      svg.setAttribute("aria-hidden", "true");
+    const c = colors[color];
 
-      const rect = document.createElementNS(svgNS, "rect");
-      rect.setAttribute("width", "136");
-      rect.setAttribute("height", "90");
-      rect.setAttribute("fill", "#1f2937");
-      svg.appendChild(rect);
+    return `
+    <svg viewBox="0 0 24 40" fill="none">
+        <path d="M12 0V7" stroke="#d7ad68" stroke-width="1.5"/>
+        <rect x="8" y="6" width="8" height="5" rx="1.5" fill="#d7ad68"/>
 
-      const text = document.createElementNS(svgNS, "text");
-      text.setAttribute("x", "68");
-      text.setAttribute("y", "53");
-      text.setAttribute("text-anchor", "middle");
-      text.setAttribute("fill", "#ffffff");
-      text.setAttribute("font-family", "Montserrat, sans-serif");
-      text.setAttribute("font-weight", "900");
-      text.setAttribute("font-size", "28");
-      text.textContent = "1V1";
-      svg.appendChild(text);
+        <circle cx="12" cy="23" r="10"
+            fill="${c.main}" stroke="${c.light}" stroke-opacity=".7"/>
 
-      return svg;
+        <ellipse cx="8.5" cy="19" rx="3" ry="5"
+            fill="${c.light}" opacity=".7"/>
+
+        <path d="M5 27Q12 34 19 27"
+            stroke="${c.shadow}" stroke-width="1.5" opacity=".8"/>
+
+        <circle cx="12" cy="23" r="9"
+            stroke="white" stroke-opacity=".12"/>
+    </svg>`;
+}
+
+document.querySelectorAll("[data-ornament]").forEach(el => {
+    el.innerHTML = createOrnament(el.dataset.ornament);
+});
+
+/* =====================================
+   CHRISTMAS LIGHTS
+===================================== */
+
+function createLights(container) {
+
+    const colors = [
+        "#ff5265",
+        "#ffdb8c",
+        "#46b77b",
+        "#ffe8b5"
+    ];
+
+    for (let i = 0; i < CONFIG.lightsCount; i++) {
+
+        const bulb = document.createElement("span");
+
+        bulb.className = "bulb";
+
+        bulb.style.setProperty(
+            "--bulb",
+            colors[i % colors.length]
+        );
+
+        bulb.style.setProperty(
+            "--delay",
+            `${i * .2}s`
+        );
+
+        container.appendChild(bulb);
     }
-  </script>
+}
 
-  <main class="overlay-wrapper" aria-live="polite">
-    <!-- State 1: !1V1 -->
-    <section class="pill-badge badge-1v1 active" id="badge1">
-      <div class="thumb-box">
-        <img
-          id="thumbnailImg"
-          src="baleszko.png"
-          alt="BALESZKO 1V1"
-          onerror="this.onerror=null; this.replaceWith(createFallbackSvg());"
-        />
-      </div>
-      <div class="command-stack">
-        <span class="command-text" id="commandText">!1V1</span>
-      </div>
-    </section>
+document.querySelectorAll("[data-lights]").forEach(createLights);
 
-    <!-- State 2: USE CODE -->
-    <section class="pill-badge badge-code" id="badge2">
-      <div class="search-icon" aria-hidden="true">
-        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="lensStroke" x1="10" y1="8" x2="62" y2="62" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="55%" stop-color="#9ad8ff" />
-              <stop offset="100%" stop-color="#2296e6" />
-            </linearGradient>
-          </defs>
-          <circle cx="30" cy="30" r="19" stroke="url(#lensStroke)" stroke-width="8" />
-          <circle cx="22" cy="22" r="4" fill="#ffffff" />
-          <line
-            x1="44"
-            y1="44"
-            x2="62"
-            y2="62"
-            stroke="url(#lensStroke)"
-            stroke-width="9"
-            stroke-linecap="round"
-          />
-        </svg>
-      </div>
+/* =====================================
+   SNOW PARTICLES
+===================================== */
 
-      <div class="code-stack">
-        <span class="use-code-label">USE CODE</span>
-        <span class="code-value" id="codeText">BALESZKO</span>
-      </div>
+function createSnow(container) {
 
-      <span class="ad-tag">#ad</span>
-    </section>
-  </main>
+    for (let i = 0; i < CONFIG.snowCount; i++) {
 
-  <script>
-    (function initOverlay() {
-      try {
-        const imgEl = document.getElementById("thumbnailImg");
-        const cmdEl = document.getElementById("commandText");
-        const codeEl = document.getElementById("codeText");
+        const flake = document.createElement("span");
 
-        imgEl.src = OVERLAY_CONFIG.imageUrl;
-        cmdEl.textContent = OVERLAY_CONFIG.commandText;
-        codeEl.textContent = OVERLAY_CONFIG.codeText;
+        flake.className = "snowflake";
 
-        const badges = [
-          document.getElementById("badge1"),
-          document.getElementById("badge2"),
-        ];
-        let activeIndex = 0;
+        const size = 1.5 + Math.random() * 2.5;
 
-        setInterval(() => {
-          const current = badges[activeIndex];
-          const nextIndex = (activeIndex + 1) % badges.length;
-          const next = badges[nextIndex];
+        flake.style.left = `${Math.random() * 100}%`;
 
-          current.classList.remove("active");
-          current.classList.add("exit");
+        flake.style.setProperty(
+            "--size",
+            `${size}px`
+        );
 
-          next.classList.remove("exit");
-          void next.offsetWidth;
-          next.classList.add("active");
+        flake.style.setProperty(
+            "--duration",
+            `${3.5 + Math.random() * 3}s`
+        );
 
-          window.setTimeout(() => {
-            current.classList.remove("exit");
-          }, 520);
+        flake.style.setProperty(
+            "--delay",
+            `${-Math.random() * 7}s`
+        );
 
-          activeIndex = nextIndex;
-        }, OVERLAY_CONFIG.intervalMs);
-      } catch (err) {
-        console.error("Overlay initialization error:", err);
-      }
-    })();
-  </script>
+        container.appendChild(flake);
+    }
+}
+
+document.querySelectorAll("[data-snow]").forEach(createSnow);
+
+/* =====================================
+   CONTENT
+===================================== */
+
+const image = document.getElementById("thumbnailImg");
+
+image.src = CONFIG.image;
+
+document.getElementById("commandText").textContent =
+    CONFIG.command;
+
+document.getElementById("codeText").textContent =
+    CONFIG.code;
+
+/* FALLBACK */
+
+image.addEventListener("error", function() {
+
+    const fallback = document.createElement("div");
+
+    fallback.style.cssText = `
+        height:100%;
+        display:grid;
+        place-items:center;
+        color:#fff;
+        font-family:Montserrat,sans-serif;
+        font-size:21px;
+        font-weight:900;
+    `;
+
+    fallback.textContent = "BALESZKO";
+
+    this.replaceWith(fallback);
+
+}, { once: true });
+
+/* =====================================
+   AUTOMATIC BADGE SWITCHING
+===================================== */
+
+const badges = [
+    document.getElementById("badge1"),
+    document.getElementById("badge2")
+];
+
+let activeIndex = 0;
+let switchTimer = null;
+
+function switchBadge() {
+
+    const current = badges[activeIndex];
+
+    const nextIndex = (activeIndex + 1) % badges.length;
+
+    const next = badges[nextIndex];
+
+    current.classList.remove("active");
+    current.classList.add("exit");
+
+    next.classList.remove("exit");
+
+    void next.offsetWidth;
+
+    next.classList.add("active");
+
+    window.setTimeout(() => {
+        current.classList.remove("exit");
+    }, 800);
+
+    activeIndex = nextIndex;
+}
+
+function startOverlay() {
+
+    if (switchTimer !== null) return;
+
+    switchTimer = window.setInterval(
+        switchBadge,
+        CONFIG.interval
+    );
+}
+
+startOverlay();
+
+</script>
+
 </body>
 </html>
