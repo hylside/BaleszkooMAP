@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -8,18 +7,20 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
+    --wine-deep: #3d0b16;
     --wine: #6e1728;
-    --red: #bd283d;
-    --red-light: #ee5868;
-    --gold: #d7ad68;
-    --gold-light: #ffe5ad;
-    --green: #245c43;
-    --glass: rgba(17, 19, 20, .94);
-    --white: #fffaf1;
+    --ruby: #b82238;
+    --gold-dark: #9c7238;
+    --gold: #dfc07f;
+    --gold-light: #fff1cc;
+    --ivory: #fffaf2;
+    --pine-dark: #143627;
+    --pine: #21573f;
+    --pine-light: #4f8566;
 }
 
 * {
@@ -36,7 +37,8 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: Inter, sans-serif;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .overlay-wrapper {
@@ -47,54 +49,47 @@ html, body {
 }
 
 /* =====================================
-   MAIN LUXURY GLASS PANEL
+   MAIN LUXURY OBSIDIAN-GLASS PANEL
 ===================================== */
 
 .badge {
     position: absolute;
-    inset: 5px 3px;
-
+    inset: 6px 4px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 10px 17px;
-
-    border-radius: 21px;
+    gap: 18px;
+    padding: 10px 20px 10px 12px;
+    border-radius: 22px;
     overflow: hidden;
 
     background:
-        radial-gradient(
-            ellipse at 12% 0%,
-            rgba(132, 35, 53, .25),
-            transparent 55%
-        ),
-        linear-gradient(
-            135deg,
-            rgba(34, 27, 28, .97),
-            rgba(15, 19, 19, .96)
-        );
+        radial-gradient(ellipse 75% 90% at 12% 10%, rgba(168, 30, 52, 0.34), transparent 60%),
+        radial-gradient(ellipse 55% 70% at 92% 95%, rgba(223, 192, 127, 0.14), transparent 60%),
+        radial-gradient(circle at 50% 0%, rgba(255, 241, 204, 0.08), transparent 45%),
+        linear-gradient(145deg, rgba(26, 17, 20, 0.96) 0%, rgba(13, 14, 16, 0.97) 55%, rgba(18, 12, 14, 0.96) 100%);
 
-    border: 1px solid rgba(215, 173, 104, .5);
+    border: 1px solid rgba(223, 192, 127, 0.42);
 
     box-shadow:
-        0 12px 35px rgba(0,0,0,.32),
-        inset 0 1px 0 rgba(255,255,255,.12),
-        inset 0 -12px 25px rgba(0,0,0,.18),
-        0 0 22px rgba(189,40,61,.10);
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 245, 220, 0.28),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+        inset 0 0 28px rgba(110, 23, 40, 0.18),
+        0 0 24px rgba(184, 34, 56, 0.12);
 
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
     opacity: 0;
     visibility: hidden;
-    transform: translateY(12px) scale(.97);
-
+    transform: translateY(14px) scale(0.96);
     pointer-events: none;
 
     transition:
-        opacity .65s cubic-bezier(.22,1,.36,1),
-        transform .75s cubic-bezier(.22,1,.36,1),
-        visibility .65s;
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.65s;
 }
 
 .badge.active {
@@ -107,86 +102,111 @@ html, body {
 .badge.exit {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-9px) scale(.98);
+    transform: translateY(-10px) scale(0.97);
     z-index: 2;
 }
 
-/* DOUBLE GOLD BORDER */
-
+/* CHAMPAGNE-GOLD METALLIC BORDER */
 .badge::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 1.5px;
-
     background: linear-gradient(
-        115deg,
-        #a56d38,
-        #fff0c4,
-        #8b2638,
-        #d7ad68,
-        #285b42,
-        #fff0c4
+        120deg,
+        rgba(156, 114, 56, 0.55) 0%,
+        rgba(255, 241, 204, 0.95) 22%,
+        rgba(110, 23, 40, 0.5) 45%,
+        rgba(223, 192, 127, 0.9) 65%,
+        rgba(33, 87, 63, 0.45) 82%,
+        rgba(255, 241, 204, 0.9) 100%
     );
-
-    background-size: 300% 300%;
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+    background-size: 280% 280%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-
-    animation: borderShimmer 9s linear infinite;
-
+    animation: borderShimmer 10s linear infinite;
     pointer-events: none;
     z-index: 15;
 }
 
+/* DIAGONAL SILK SHEEN */
 .badge::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: -90%;
-    width: 55%;
-    height: 100%;
-
+    top: -10%;
+    left: -100%;
+    width: 48%;
+    height: 120%;
+    transform: skewX(-18deg);
     background: linear-gradient(
-        110deg,
+        90deg,
         transparent,
-        rgba(255,255,255,.035),
-        rgba(255,225,172,.11),
+        rgba(255, 241, 204, 0.03),
+        rgba(255, 241, 204, 0.14),
+        rgba(255, 255, 255, 0.06),
         transparent
     );
-
     pointer-events: none;
-    z-index: 12;
+    z-index: 14;
 }
 
 .badge.active::after {
-    animation: surfaceShine 6s ease-in-out infinite;
+    animation: surfaceShine 5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 @keyframes borderShimmer {
-    to { background-position: 300% 300%; }
+    0% { background-position: 0% 50%; }
+    100% { background-position: 280% 50%; }
 }
 
 @keyframes surfaceShine {
-    0%, 65% { left: -90%; }
-    100% { left: 150%; }
+    0% { left: -80%; }
+    30% { left: 140%; }
+    100% { left: 140%; }
+}
+
+/* SUBTLE BOTTOM PROGRESS BAR */
+.progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 241, 204, 0.08);
+    overflow: hidden;
+    z-index: 16;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+    box-shadow: 0 0 8px rgba(255, 241, 204, 0.65);
+}
+
+.badge.active .progress-fill {
+    animation: progressRun var(--interval, 5000ms) linear forwards;
+}
+
+@keyframes progressRun {
+    from { width: 0%; }
+    to { width: 100%; }
 }
 
 /* =====================================
-   CHRISTMAS GARLAND
+   DELICATE FAIRY WIRE & MICRO-LEDS
 ===================================== */
 
 .garland {
     position: absolute;
-    top: 0;
-    left: 15px;
-    right: 15px;
-    height: 23px;
+    top: -1px;
+    left: 14px;
+    right: 14px;
+    height: 22px;
     z-index: 8;
     pointer-events: none;
 }
@@ -197,132 +217,102 @@ html, body {
     overflow: visible;
 }
 
-.garland-path {
+.garland-wire {
     fill: none;
-    stroke: #315a3e;
-    stroke-width: 3;
-    stroke-linecap: round;
+    stroke: rgba(223, 192, 127, 0.45);
+    stroke-width: 1.25;
 }
-
-.garland-highlight {
-    fill: none;
-    stroke: #71946a;
-    stroke-width: .8;
-    opacity: .8;
-}
-
-/* =====================================
-   LIGHTS
-===================================== */
 
 .lights {
     position: absolute;
-    top: 12px;
-    left: 24px;
-    right: 24px;
+    top: 8px;
+    left: 26px;
+    right: 26px;
     height: 12px;
-
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-
     z-index: 9;
     pointer-events: none;
 }
 
 .bulb {
     position: relative;
-    width: 6px;
-    height: 8px;
-    border-radius: 50% 50% 45% 45%;
-
-    background: var(--bulb);
-
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #fffdf7;
     box-shadow:
-        0 0 5px var(--bulb),
-        0 0 11px var(--bulb),
-        0 0 17px var(--bulb);
-
-    animation: lightGlow 2.4s ease-in-out infinite alternate;
+        0 0 4px 1px #fff,
+        0 0 9px 2px var(--bulb),
+        0 0 16px 3px var(--bulb);
+    animation: microGlow 2.8s ease-in-out infinite alternate;
     animation-delay: var(--delay);
+    transform: translateY(var(--y-offset, 0px));
 }
 
-.bulb::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 2px;
-    width: 3px;
-    height: 3px;
-    background: #ad946b;
-    border-radius: 2px;
-}
-
-@keyframes lightGlow {
+@keyframes microGlow {
     from {
-        opacity: .5;
-        filter: brightness(.8);
+        opacity: 0.45;
+        transform: translateY(var(--y-offset, 0px)) scale(0.85);
     }
     to {
         opacity: 1;
-        filter: brightness(1.35);
+        transform: translateY(var(--y-offset, 0px)) scale(1.15);
     }
 }
 
 /* =====================================
-   ORNAMENTS
+   3D GLASS ORNAMENTS
 ===================================== */
 
 .ornament {
     position: absolute;
     top: 0;
-    width: 19px;
-    height: 39px;
     z-index: 8;
     pointer-events: none;
     transform-origin: top center;
-    animation: ornamentSwing 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    animation: ornamentSwing 4.8s ease-in-out infinite;
 }
 
 .ornament-one {
-    right: 13px;
-    animation-delay: -1s;
+    right: 16px;
+    width: 20px;
+    height: 42px;
+    animation-delay: -1.2s;
 }
 
 .ornament-two {
-    right: 47px;
+    right: 44px;
     width: 15px;
-    height: 31px;
-    animation-delay: -2.5s;
+    height: 32px;
+    animation-delay: -2.9s;
 }
 
 @keyframes ornamentSwing {
-    0%,100% { transform: rotate(-6deg); }
-    50% { transform: rotate(6deg); }
+    0%, 100% { transform: rotate(-4.5deg); }
+    50% { transform: rotate(4.5deg); }
 }
 
 /* =====================================
-   PINE BRANCH DECORATION
+   BOTANICAL PINE & HOLLY CORNER
 ===================================== */
 
 .pine-decoration {
     position: absolute;
-    bottom: -3px;
-    right: 0;
-    width: 110px;
-    height: 28px;
-    opacity: .55;
+    bottom: -2px;
+    right: -4px;
+    width: 118px;
+    height: 34px;
+    opacity: 0.85;
     pointer-events: none;
-    z-index: 4;
-}
-
-.pine-decoration svg {
-    width: 100%;
-    height: 100%;
+    z-index: 5;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 /* =====================================
-   SNOW
+   LAYERED SNOW & SPARKLES
 ===================================== */
 
 .snow-layer {
@@ -335,59 +325,74 @@ html, body {
 
 .snowflake {
     position: absolute;
-    top: -7px;
-
+    top: -8px;
     width: var(--size);
     height: var(--size);
-
     border-radius: 50%;
-    background: #fff;
-
-    box-shadow: 0 0 5px rgba(255,255,255,.5);
-
+    background: radial-gradient(circle, #fff 0%, rgba(255, 250, 240, 0.25) 100%);
+    filter: blur(var(--blur, 0px));
     animation: snowfall var(--duration) linear infinite;
     animation-delay: var(--delay);
 }
 
 @keyframes snowfall {
     0% {
-        transform: translate3d(0,-8px,0);
+        transform: translate3d(0, -10px, 0);
         opacity: 0;
     }
-    15% { opacity: .8; }
-    85% { opacity: .65; }
+    15% { opacity: var(--max-opacity, 0.8); }
+    85% { opacity: calc(var(--max-opacity, 0.8) * 0.7); }
     100% {
-        transform: translate3d(18px,130px,0);
+        transform: translate3d(var(--drift, 14px), 128px, 0);
         opacity: 0;
     }
 }
-
-/* =====================================
-   SPARKLES
-===================================== */
 
 .sparkle {
     position: absolute;
     z-index: 7;
     pointer-events: none;
-
     color: var(--gold-light);
-    font-size: 11px;
-
-    animation: sparkle 3s ease-in-out infinite;
+    font-size: 10px;
+    animation: sparkle 3.6s ease-in-out infinite;
     animation-delay: var(--delay);
 }
 
 @keyframes sparkle {
-    0%,100% {
-        opacity: .15;
-        transform: scale(.65) rotate(0);
-    }
+    0%, 100% { opacity: 0.1; transform: scale(0.6) rotate(0deg); }
     50% {
-        opacity: .95;
-        transform: scale(1.2) rotate(90deg);
-        text-shadow: 0 0 10px var(--gold);
+        opacity: 0.95;
+        transform: scale(1.25) rotate(90deg);
+        text-shadow: 0 0 10px var(--gold-light), 0 0 18px var(--gold);
     }
+}
+
+/* =====================================
+   STAGGERED CONTENT ENTRANCE
+===================================== */
+
+.thumbnail,
+.search-icon {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.08s;
+}
+
+.command-stack,
+.code-stack {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.18s;
+}
+
+.badge.active .thumbnail,
+.badge.active .search-icon,
+.badge.active .command-stack,
+.badge.active .code-stack {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
 }
 
 /* =====================================
@@ -396,33 +401,30 @@ html, body {
 
 .thumbnail {
     position: relative;
-    width: 178px;
-    height: 94px;
+    width: 168px;
+    height: 86px;
     flex-shrink: 0;
     z-index: 10;
-
     border-radius: 14px;
-    padding: 2px;
-
+    padding: 1.5px;
     background: linear-gradient(
-        140deg,
-        #ffe8ad,
-        #8e2638,
-        #d7ad68,
-        #fff0c4
+        135deg,
+        #fff3cf 0%,
+        #9c7238 35%,
+        #8e2638 65%,
+        #dfc07f 100%
     );
-
     box-shadow:
-        0 4px 15px rgba(0,0,0,.35),
-        0 0 13px rgba(189,40,61,.15);
+        0 8px 20px rgba(0, 0, 0, 0.48),
+        0 0 16px rgba(184, 34, 56, 0.22);
 }
 
 .thumbnail-inner {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 12px;
-    background: #241a1c;
+    border-radius: 12.5px;
+    background: #1a1114;
 }
 
 .thumbnail-inner img {
@@ -435,18 +437,18 @@ html, body {
 
 .santa-hat {
     position: absolute;
-    width: 53px;
-    height: 42px;
+    width: 50px;
+    height: 40px;
     top: -17px;
-    left: -12px;
+    left: -13px;
     z-index: 12;
-    transform: rotate(-17deg);
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,.45));
+    transform: rotate(-16deg);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
     pointer-events: none;
 }
 
 /* =====================================
-   TEXT
+   BADGE 1 TEXT — !1V1
 ===================================== */
 
 .command-stack {
@@ -455,106 +457,126 @@ html, body {
     justify-content: center;
     position: relative;
     z-index: 10;
+    padding-right: 12px;
+}
+
+.command-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.9;
+    margin-bottom: -2px;
 }
 
 .command-text {
-    font-family: Montserrat, sans-serif;
-    font-size: 49px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 46px;
     font-weight: 900;
     letter-spacing: -1.5px;
-
-    color: var(--white);
+    line-height: 1;
     white-space: nowrap;
-
-    text-shadow:
-        0 3px 12px rgba(0,0,0,.5),
-        0 0 15px rgba(189,40,61,.2);
+    background: linear-gradient(180deg, #ffffff 0%, #fff3d6 68%, #dfc07f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
 }
 
 /* =====================================
-   CODE BADGE
+   BADGE 2 — USE CODE
 ===================================== */
 
 .search-icon {
-    width: 68px;
-    height: 68px;
+    width: 66px;
+    height: 66px;
     flex-shrink: 0;
     position: relative;
     z-index: 10;
-
-    animation: gentleFloat 4s ease-in-out infinite;
+    margin-left: 8px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255, 241, 204, 0.16), transparent 65%),
+        rgba(255, 241, 204, 0.04);
+    border: 1px solid rgba(223, 192, 127, 0.32);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 220, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    animation: gentleFloat 4.2s ease-in-out infinite;
 }
 
-.search-icon > svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+.search-icon .santa-hat {
+    width: 44px;
+    height: 35px;
+    top: -16px;
+    left: -13px;
+}
 
-    filter: drop-shadow(0 0 9px rgba(215,173,104,.2));
+.search-icon > svg.lens-svg {
+    width: 42px;
+    height: 42px;
+    overflow: visible;
+    filter: drop-shadow(0 4px 10px rgba(223, 192, 127, 0.28));
 }
 
 .code-stack {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
     position: relative;
     z-index: 10;
 }
 
 .use-code {
-    font-family: Inter, sans-serif;
-    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 3.2px;
-    color: var(--gold-light);
+    letter-spacing: 3.6px;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(223, 192, 127, 0.25);
 }
 
 .code-value {
-    font-family: Montserrat, sans-serif;
-    font-size: 29px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 31px;
     font-weight: 900;
-    letter-spacing: -.5px;
-    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.05;
     white-space: nowrap;
-
-    text-shadow:
-        0 2px 9px rgba(0,0,0,.4),
-        0 0 12px rgba(215,173,104,.18);
+    background: linear-gradient(180deg, #ffffff 0%, #fff3d6 65%, #dfc07f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
 }
 
 .ad-tag {
     position: absolute;
-    right: 15px;
-    bottom: 11px;
-
+    right: 16px;
+    bottom: 13px;
     z-index: 10;
-
-    font: 800 10px Inter, sans-serif;
-    letter-spacing: 1px;
-
+    font: 800 9.5px 'Inter', sans-serif;
+    letter-spacing: 1.2px;
+    text-transform: lowercase;
     color: var(--gold-light);
-    background: rgba(215,173,104,.1);
-    border: 1px solid rgba(215,173,104,.38);
-
-    border-radius: 5px;
-    padding: 4px 7px;
+    background: rgba(223, 192, 127, 0.12);
+    border: 1px solid rgba(223, 192, 127, 0.42);
+    border-radius: 6px;
+    padding: 3.5px 7px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 @keyframes gentleFloat {
-    0%,100% { transform: translateY(0); }
+    0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-3px); }
 }
 
-/* =====================================
-   REDUCED MOTION
-===================================== */
-
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation: none !important;
-        transition: opacity .2s linear !important;
+        transition: opacity 0.2s linear !important;
     }
 }
 </style>
@@ -562,188 +584,170 @@ html, body {
 
 <body>
 
+<!-- SHARED SVG DEFS -->
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e3364f"/>
+            <stop offset="65%" stop-color="#9c182c"/>
+            <stop offset="100%" stop-color="#610c19"/>
+        </linearGradient>
+        <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e6dcd0"/>
+        </linearGradient>
+        <linearGradient id="goldLens" x1="8" y1="6" x2="64" y2="64">
+            <stop offset="0%" stop-color="#fff8e1"/>
+            <stop offset="45%" stop-color="#dfc07f"/>
+            <stop offset="100%" stop-color="#8c622b"/>
+        </linearGradient>
+        <radialGradient id="baubleRed" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff8596"/>
+            <stop offset="35%" stop-color="#b81f37"/>
+            <stop offset="100%" stop-color="#4d0b15"/>
+        </radialGradient>
+        <radialGradient id="baubleGold" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff6d6"/>
+            <stop offset="40%" stop-color="#cfa253"/>
+            <stop offset="100%" stop-color="#694618"/>
+        </radialGradient>
+        <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8c622b"/>
+            <stop offset="50%" stop-color="#fff1cc"/>
+            <stop offset="100%" stop-color="#8c622b"/>
+        </linearGradient>
+    </defs>
+</svg>
+
 <main class="overlay-wrapper">
 
-<!-- ==================================
-     BADGE 1 — 1V1
-================================== -->
+    <!-- ==================================
+         BADGE 1 — !1V1
+    ================================== -->
+    <section class="badge active" id="badge1">
 
-<section class="badge active" id="badge1">
-
-    <div class="garland">
-        <svg viewBox="0 0 400 23" preserveAspectRatio="none">
-            <path class="garland-path"
-                d="M0 2 Q50 27 100 8 T200 8 T300 8 T400 2"/>
-            <path class="garland-highlight"
-                d="M0 1 Q50 26 100 7 T200 7 T300 7 T400 1"/>
-        </svg>
-    </div>
-
-    <div class="lights" data-lights></div>
-    <div class="snow-layer" data-snow></div>
-
-    <div class="ornament ornament-one" data-ornament="red"></div>
-    <div class="ornament ornament-two" data-ornament="gold"></div>
-
-    <span class="sparkle" style="top:39%;right:5%;--delay:0s">✦</span>
-    <span class="sparkle" style="bottom:15%;left:45%;--delay:1s">✧</span>
-
-    <div class="thumbnail">
-
-        <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
-            <path d="M10 35C14 16 32 7 49 14C43 20 39 27 38 35H10Z" fill="#c5263e"/>
-            <path d="M46 13C52 12 57 16 58 21C53 20 49 18 46 13Z" fill="#921c30"/>
-            <rect x="7" y="32" width="38" height="10" rx="5" fill="#fff"/>
-            <circle cx="54" cy="21" r="6" fill="#fff"/>
-        </svg>
-
-        <div class="thumbnail-inner">
-            <img id="thumbnailImg" src="baleszko.png" alt="BALESZKOO">
+        <div class="garland">
+            <svg viewBox="0 0 400 22" preserveAspectRatio="none">
+                <path class="garland-wire" d="M0 1 Q100 22 200 7 T400 1"/>
+            </svg>
         </div>
 
-    </div>
+        <div class="lights" data-lights></div>
+        <div class="snow-layer" data-snow></div>
 
-    <div class="command-stack">
-        <span class="command-text" id="commandText">!1V1</span>
-    </div>
+        <div class="ornament ornament-one" data-ornament="red"></div>
+        <div class="ornament ornament-two" data-ornament="gold"></div>
 
-    <div class="pine-decoration">
-        <svg viewBox="0 0 110 28" fill="none">
-            <path d="M110 27 Q70 17 20 26" stroke="#286443" stroke-width="3"/>
-            <path d="M100 22L89 9L93 22L77 8L84 23L67 12L75 25L54 15L65 27"
-                stroke="#367b50" stroke-width="3" stroke-linecap="round"/>
-            <path d="M88 25L80 15M72 25L62 17M55 27L46 20"
-                stroke="#739b68" stroke-width="1.5"/>
-        </svg>
-    </div>
+        <span class="sparkle" style="top:34%;right:14%;--delay:0s">✦</span>
+        <span class="sparkle" style="bottom:20%;left:47%;--delay:1.4s">✧</span>
 
-</section>
+        <div class="thumbnail">
+            <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
+                <path d="M10 35C14 15 32 6 50 13C44 20 39 27 38 35H10Z" fill="url(#hatRed)"/>
+                <path d="M46 12C52 11 57 16 57 21C52 20 48 18 46 12Z" fill="#731120"/>
+                <rect x="6" y="31" width="38" height="10.5" rx="5.25" fill="url(#hatFur)"/>
+                <circle cx="54" cy="21" r="6" fill="url(#hatFur)"/>
+            </svg>
+            <div class="thumbnail-inner">
+                <img id="thumbnailImg" src="baleszko.png" alt="BALESZKOO">
+            </div>
+        </div>
 
-<!-- ==================================
-     BADGE 2 — USE CODE
-================================== -->
+        <div class="command-stack">
+            <span class="command-eyebrow">CHAT COMMAND</span>
+            <span class="command-text" id="commandText">!1V1</span>
+        </div>
 
-<section class="badge" id="badge2">
+        <div class="pine-decoration">
+            <svg viewBox="0 0 120 34" fill="none">
+                <path d="M120 32 Q76 18 22 30" stroke="#184230" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M108 26L96 10L100 26L84 9L90 26L72 13L79 27L58 17L68 29L44 22L54 31" stroke="#2d6e4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M98 28L88 18M82 28L72 19M64 29L54 22" stroke="#5c9675" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="88" cy="22" r="2.8" fill="#c9243d"/>
+                <circle cx="93" cy="24" r="2.4" fill="#a3182d"/>
+                <circle cx="87.2" cy="21.2" r="0.9" fill="#ff9ca9"/>
+            </svg>
+        </div>
 
-    <div class="garland">
-        <svg viewBox="0 0 400 23" preserveAspectRatio="none">
-            <path class="garland-path"
-                d="M0 2 Q50 27 100 8 T200 8 T300 8 T400 2"/>
-            <path class="garland-highlight"
-                d="M0 1 Q50 26 100 7 T200 7 T300 7 T400 1"/>
-        </svg>
-    </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </section>
 
-    <div class="lights" data-lights></div>
-    <div class="snow-layer" data-snow></div>
+    <!-- ==================================
+         BADGE 2 — USE CODE
+    ================================== -->
+    <section class="badge" id="badge2">
 
-    <div class="ornament ornament-one" data-ornament="red"></div>
-    <div class="ornament ornament-two" data-ornament="gold"></div>
+        <div class="garland">
+            <svg viewBox="0 0 400 22" preserveAspectRatio="none">
+                <path class="garland-wire" d="M0 1 Q100 22 200 7 T400 1"/>
+            </svg>
+        </div>
 
-    <span class="sparkle" style="top:38%;right:6%;--delay:.5s">✦</span>
-    <span class="sparkle" style="bottom:15%;left:40%;--delay:1.5s">✧</span>
+        <div class="lights" data-lights></div>
+        <div class="snow-layer" data-snow></div>
 
-    <div class="search-icon">
+        <div class="ornament ornament-one" data-ornament="red"></div>
+        <div class="ornament ornament-two" data-ornament="gold"></div>
 
-        <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
-            <path d="M10 35C14 16 32 7 49 14C43 20 39 27 38 35H10Z" fill="#c5263e"/>
-            <rect x="7" y="32" width="38" height="10" rx="5" fill="#fff"/>
-            <circle cx="53" cy="20" r="6" fill="#fff"/>
-        </svg>
+        <span class="sparkle" style="top:32%;right:16%;--delay:.7s">✦</span>
+        <span class="sparkle" style="bottom:20%;left:32%;--delay:1.9s">✧</span>
 
-        <svg viewBox="0 0 72 72" fill="none">
-            <defs>
-                <linearGradient id="goldLens" x1="10" y1="8" x2="62" y2="62">
-                    <stop stop-color="#fff5d5"/>
-                    <stop offset=".5" stop-color="#d7ad68"/>
-                    <stop offset="1" stop-color="#a56b36"/>
-                </linearGradient>
-            </defs>
+        <div class="search-icon">
+            <svg class="santa-hat" viewBox="0 0 64 48" fill="none">
+                <path d="M10 35C14 15 32 6 50 13C44 20 39 27 38 35H10Z" fill="url(#hatRed)"/>
+                <rect x="6" y="31" width="38" height="10.5" rx="5.25" fill="url(#hatFur)"/>
+                <circle cx="53" cy="20" r="5.8" fill="url(#hatFur)"/>
+            </svg>
+            <svg class="lens-svg" viewBox="0 0 72 72" fill="none">
+                <circle cx="30" cy="30" r="19" stroke="url(#goldLens)" stroke-width="7.5"/>
+                <path d="M21 21 A13 13 0 0 1 32 16" stroke="#fffdf5" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+                <line x1="44.5" y1="44.5" x2="62" y2="62" stroke="url(#goldLens)" stroke-width="8.5" stroke-linecap="round"/>
+            </svg>
+        </div>
 
-            <circle cx="30" cy="30" r="19"
-                stroke="url(#goldLens)" stroke-width="8"/>
+        <div class="code-stack">
+            <span class="use-code">USE CODE</span>
+            <span class="code-value" id="codeText">BALESZKO</span>
+        </div>
 
-            <circle cx="22" cy="22" r="4" fill="#fff"/>
+        <span class="ad-tag">#ad</span>
 
-            <line x1="44" y1="44" x2="62" y2="62"
-                stroke="url(#goldLens)"
-                stroke-width="9"
-                stroke-linecap="round"/>
-        </svg>
+        <div class="pine-decoration">
+            <svg viewBox="0 0 120 34" fill="none">
+                <path d="M120 32 Q76 18 22 30" stroke="#184230" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M108 26L96 10L100 26L84 9L90 26L72 13L79 27L58 17L68 29L44 22L54 31" stroke="#2d6e4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="88" cy="22" r="2.8" fill="#c9243d"/>
+                <circle cx="93" cy="24" r="2.4" fill="#a3182d"/>
+            </svg>
+        </div>
 
-    </div>
-
-    <div class="code-stack">
-        <span class="use-code">USE CODE</span>
-        <span class="code-value" id="codeText">BALESZKO</span>
-    </div>
-
-    <span class="ad-tag">#ad</span>
-
-    <div class="pine-decoration">
-        <svg viewBox="0 0 110 28" fill="none">
-            <path d="M110 27 Q70 17 20 26" stroke="#286443" stroke-width="3"/>
-            <path d="M100 22L89 9L93 22L77 8L84 23L67 12L75 25L54 15L65 27"
-                stroke="#367b50" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-    </div>
-
-</section>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </section>
 
 </main>
 
 <script>
-
-/* =====================================
-   CONFIGURATION
-===================================== */
-
 const CONFIG = {
     image: "baleszko.png",
     command: "!1V1",
     code: "BALESZKO",
-    interval: 5000,
-    snowCount: 17,
-    lightsCount: 15
+    interval: 5200,
+    snowCount: 20,
+    lightsCount: 13
 };
 
-/* =====================================
-   CHRISTMAS ORNAMENTS
-===================================== */
+document.documentElement.style.setProperty("--interval", `${CONFIG.interval}ms`);
 
-function createOrnament(color) {
-
-    const colors = {
-        red: {
-            main: "#a91f35",
-            light: "#ff7180",
-            shadow: "#651322"
-        },
-        gold: {
-            main: "#c59a4f",
-            light: "#fff0b7",
-            shadow: "#785322"
-        }
-    };
-
-    const c = colors[color];
-
+/* 3D ORNAMENTS */
+function createOrnament(type) {
+    const fill = type === "red" ? "url(#baubleRed)" : "url(#baubleGold)";
     return `
-    <svg viewBox="0 0 24 40" fill="none">
-        <path d="M12 0V7" stroke="#d7ad68" stroke-width="1.5"/>
-        <rect x="8" y="6" width="8" height="5" rx="1.5" fill="#d7ad68"/>
-
-        <circle cx="12" cy="23" r="10"
-            fill="${c.main}" stroke="${c.light}" stroke-opacity=".7"/>
-
-        <ellipse cx="8.5" cy="19" rx="3" ry="5"
-            fill="${c.light}" opacity=".7"/>
-
-        <path d="M5 27Q12 34 19 27"
-            stroke="${c.shadow}" stroke-width="1.5" opacity=".8"/>
-
-        <circle cx="12" cy="23" r="9"
-            stroke="white" stroke-opacity=".12"/>
+    <svg viewBox="0 0 24 44" fill="none">
+        <path d="M12 0V8" stroke="#dfc07f" stroke-width="1.2"/>
+        <rect x="8.5" y="7" width="7" height="4.5" rx="1.2" fill="url(#goldCap)"/>
+        <circle cx="12" cy="23" r="10.5" fill="${fill}" stroke="rgba(255,241,204,0.3)" stroke-width="0.6"/>
+        <ellipse cx="8.2" cy="18.2" rx="2.6" ry="4.2" transform="rotate(-24 8.2 18.2)" fill="#fff" opacity="0.55"/>
+        <circle cx="16.5" cy="27" r="1" fill="#fff" opacity="0.25"/>
     </svg>`;
 }
 
@@ -751,141 +755,84 @@ document.querySelectorAll("[data-ornament]").forEach(el => {
     el.innerHTML = createOrnament(el.dataset.ornament);
 });
 
-/* =====================================
-   CHRISTMAS LIGHTS
-===================================== */
-
+/* WARM MICRO-LED LIGHTS */
 function createLights(container) {
-
-    const colors = [
-        "#ff5265",
-        "#ffdb8c",
-        "#46b77b",
-        "#ffe8b5"
-    ];
-
+    const colors = ["#ffdb8c", "#ff6b7c", "#ffeec2", "#52d18e"];
     for (let i = 0; i < CONFIG.lightsCount; i++) {
-
         const bulb = document.createElement("span");
-
         bulb.className = "bulb";
-
-        bulb.style.setProperty(
-            "--bulb",
-            colors[i % colors.length]
-        );
-
-        bulb.style.setProperty(
-            "--delay",
-            `${i * .2}s`
-        );
-
+        const t = i / (CONFIG.lightsCount - 1);
+        const yOffset = Math.sin(t * Math.PI) * 5.5 - 2;
+        bulb.style.setProperty("--bulb", colors[i % colors.length]);
+        bulb.style.setProperty("--delay", `${i * 0.22}s`);
+        bulb.style.setProperty("--y-offset", `${yOffset}px`);
         container.appendChild(bulb);
     }
 }
 
 document.querySelectorAll("[data-lights]").forEach(createLights);
 
-/* =====================================
-   SNOW PARTICLES
-===================================== */
-
+/* LAYERED SNOWFALL */
 function createSnow(container) {
-
     for (let i = 0; i < CONFIG.snowCount; i++) {
-
         const flake = document.createElement("span");
-
         flake.className = "snowflake";
-
-        const size = 1.5 + Math.random() * 2.5;
-
+        const isBokeh = i % 5 === 0;
+        const size = isBokeh ? 3.5 + Math.random() * 2.5 : 1.2 + Math.random() * 2;
         flake.style.left = `${Math.random() * 100}%`;
-
-        flake.style.setProperty(
-            "--size",
-            `${size}px`
-        );
-
-        flake.style.setProperty(
-            "--duration",
-            `${3.5 + Math.random() * 3}s`
-        );
-
-        flake.style.setProperty(
-            "--delay",
-            `${-Math.random() * 7}s`
-        );
-
+        flake.style.setProperty("--size", `${size}px`);
+        flake.style.setProperty("--blur", isBokeh ? "1.2px" : "0px");
+        flake.style.setProperty("--max-opacity", isBokeh ? "0.4" : "0.85");
+        flake.style.setProperty("--drift", `${8 + Math.random() * 18}px`);
+        flake.style.setProperty("--duration", `${isBokeh ? 5.5 : 3.8 + Math.random() * 2.8}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * 7}s`);
         container.appendChild(flake);
     }
 }
 
 document.querySelectorAll("[data-snow]").forEach(createSnow);
 
-/* =====================================
-   CONTENT
-===================================== */
-
+/* CONTENT & FALLBACK */
 const image = document.getElementById("thumbnailImg");
-
 image.src = CONFIG.image;
+document.getElementById("commandText").textContent = CONFIG.command;
+document.getElementById("codeText").textContent = CONFIG.code;
 
-document.getElementById("commandText").textContent =
-    CONFIG.command;
-
-document.getElementById("codeText").textContent =
-    CONFIG.code;
-
-/* FALLBACK */
-
-image.addEventListener("error", function() {
-
+image.addEventListener("error", function () {
     const fallback = document.createElement("div");
-
     fallback.style.cssText = `
-        height:100%;
-        display:grid;
-        place-items:center;
-        color:#fff;
-        font-family:Montserrat,sans-serif;
-        font-size:21px;
-        font-weight:900;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #2b0f16, #140d0f);
+        color: #fff1cc;
+        font-family: Montserrat, sans-serif;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 1px;
     `;
-
     fallback.textContent = "BALESZKO";
-
     this.replaceWith(fallback);
-
 }, { once: true });
 
-/* =====================================
-   AUTOMATIC BADGE SWITCHING
-===================================== */
-
+/* AUTOMATIC BADGE SWITCHING */
 const badges = [
     document.getElementById("badge1"),
     document.getElementById("badge2")
 ];
 
 let activeIndex = 0;
-let switchTimer = null;
 
 function switchBadge() {
-
     const current = badges[activeIndex];
-
     const nextIndex = (activeIndex + 1) % badges.length;
-
     const next = badges[nextIndex];
 
     current.classList.remove("active");
     current.classList.add("exit");
 
     next.classList.remove("exit");
-
     void next.offsetWidth;
-
     next.classList.add("active");
 
     window.setTimeout(() => {
@@ -895,18 +842,7 @@ function switchBadge() {
     activeIndex = nextIndex;
 }
 
-function startOverlay() {
-
-    if (switchTimer !== null) return;
-
-    switchTimer = window.setInterval(
-        switchBadge,
-        CONFIG.interval
-    );
-}
-
-startOverlay();
-
+window.setInterval(switchBadge, CONFIG.interval);
 </script>
 
 </body>
